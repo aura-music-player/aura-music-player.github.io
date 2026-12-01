@@ -1,1 +1,1 @@
-{"build": 5, "notes": "Much smaller app (3.7 MB instead of 16 MB), so it installs quickly."}
+{"build": 7, "notes": "Search and playback now work on Android 12 and older (Galaxy S10 etc.). Plus: no crashes on broken links, original-language audio, videos fall back to sound, more reliable video picture."}
