@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aura — music without ads</title>
+<meta name="description" content="Aura for Android: music and YouTube videos without ads, that keep playing with the screen off.">
+<meta name="theme-color" content="#0b0b10">
+<style>
+  :root {
+    --bg: #0b0b10; --card: #15151d; --text: #f2f1f7; --muted: #a3a1b5;
+    --accent: #8c7cff; --accent-2: #b48cff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; background: var(--bg); color: var(--text);
+    font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    display: flex; justify-content: center;
+    background-image: radial-gradient(600px 400px at 50% -10%, rgba(140,124,255,.28), transparent 70%);
+  }
+  main { width: 100%; max-width: 520px; padding: 56px 20px 40px; text-align: center; }
+  .logo {
+    width: 96px; height: 96px; margin: 0 auto 20px; border-radius: 26px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    display: grid; place-items: center; box-shadow: 0 12px 40px rgba(140,124,255,.35);
+  }
+  .logo svg { width: 52px; height: 52px; fill: #fff; }
+  h1 { font-size: 40px; margin: 0 0 6px; letter-spacing: -0.5px; }
+  .tag { color: var(--muted); margin: 0 0 28px; font-size: 18px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; justify-content: center;
+    width: 100%; padding: 16px 22px; border-radius: 14px; text-decoration: none;
+    background: var(--accent); color: #fff; font-weight: 700; font-size: 18px;
+  }
+  .btn:active { transform: scale(.98); }
+  .btn svg { width: 22px; height: 22px; fill: currentColor; }
+  .version { color: var(--muted); font-size: 14px; margin: 10px 0 34px; min-height: 1.5em; }
+  ul { list-style: none; padding: 0; margin: 0 0 30px; text-align: left; display: grid; gap: 10px; }
+  li { background: var(--card); border-radius: 12px; padding: 14px 16px; }
+  li b { display: block; }
+  li span { color: var(--muted); font-size: 14px; }
+  details { text-align: left; background: var(--card); border-radius: 12px; padding: 14px 16px; }
+  summary { cursor: pointer; font-weight: 600; }
+  ol { color: var(--muted); padding-left: 20px; margin: 10px 0 0; }
+  footer { color: var(--muted); font-size: 13px; margin-top: 30px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="logo" aria-hidden="true">
+    <svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+  </div>
+  <h1>Aura</h1>
+  <p class="tag">Music and videos without ads, for Android.</p>
+
+  <a class="btn" id="download" href="https://github.com/aura-music-player/aura-music-player.github.io/releases/latest/download/Aura.apk">
+    <svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
+    Download for Android
+  </a>
+  <p class="version" id="version"></p>
+
+  <ul>
+    <li><b>No ads</b><span>Songs and YouTube videos play straight away, without commercials.</span></li>
+    <li><b>Keeps playing</b><span>Screen off or in another app, music and videos continue, with lock-screen controls.</span></li>
+    <li><b>Offline</b><span>Download songs and play them without internet.</span></li>
+    <li><b>Radio and artists</b><span>Similar songs follow automatically; tap an artist to see their most-played songs.</span></li>
+  </ul>
+
+  <details>
+    <summary>How to install</summary>
+    <ol>
+      <li>Tap <b>Download for Android</b> on your phone.</li>
+      <li>Open the downloaded <b>Aura.apk</b>. If Android asks, allow installing from this source.</li>
+      <li>Tap <b>Install</b>, open Aura and allow notifications.</li>
+      <li>Updates: Aura offers new versions itself when you open it.</li>
+    </ol>
+  </details>
+
+  <footer>Aura is a free app for personal use.</footer>
+</main>
+<script>
+  // Shows which version the button downloads (the latest release).
+  fetch("https://api.github.com/repos/aura-music-player/aura-music-player.github.io/releases/latest")
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      if (!d || !d.assets || !d.assets.length) return;
+      var mb = (d.assets[0].size / 1048576).toFixed(0);
+      var date = new Date(d.published_at).toLocaleDateString();
+      document.getElementById("version").textContent = (d.name || d.tag_name) + " · " + mb + " MB · " + date;
+    })
+    .catch(function () {});
+</script>
+</body>
+</html>
